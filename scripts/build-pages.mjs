@@ -9,6 +9,11 @@ const viteArgs = isWindows ? ['/c', 'node_modules\\.bin\\vite.cmd', 'build'] : [
 
 const buildResult = spawnSync(viteCommand, viteArgs, {
   stdio: 'inherit',
+  env: {
+    ...process.env,
+    GITHUB_ACTIONS: process.env.GITHUB_ACTIONS || 'false',
+    GITHUB_REPOSITORY: process.env.GITHUB_REPOSITORY || 'samiytaa/prompt-auto-collector',
+  },
 });
 
 if (buildResult.error) {
