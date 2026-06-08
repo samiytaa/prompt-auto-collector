@@ -1,4 +1,4 @@
-import {copyFileSync, existsSync, mkdirSync, rmSync} from 'node:fs';
+import {copyFileSync, existsSync, mkdirSync, rmSync, writeFileSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 
 rmSync('dist', {recursive: true, force: true});
@@ -18,3 +18,4 @@ if (!existsSync('dist')) {
 }
 
 copyFileSync('dist/index.html', 'dist/404.html');
+writeFileSync('dist/.nojekyll', '');
