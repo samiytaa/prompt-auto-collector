@@ -1,0 +1,6 @@
+{
+  "name": "提示词自动收集分类器",
+  "description": "提示词管理工具，支持自动收录、命名、分类、场景生成、搜索和 AI 语义推荐",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
