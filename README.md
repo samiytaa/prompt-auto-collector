@@ -18,4 +18,6 @@ npm run dev
 
 ## 部署
 
+第一次部署前，先到 GitHub 仓库的 `Settings` -> `Pages`，将 `Build and deployment` 的 `Source` 设置为 `GitHub Actions`。
+
 推送到 `main` 后，GitHub Actions 会删除旧 `dist`、重新构建，并发布到 GitHub Pages。

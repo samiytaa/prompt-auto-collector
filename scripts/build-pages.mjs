@@ -3,11 +3,17 @@ import {spawnSync} from 'node:child_process';
 
 rmSync('dist', {recursive: true, force: true});
 
-const viteCommand = process.platform === 'win32' ? 'npx.cmd' : 'npx';
+const isWindows = process.platform === 'win32';
+const viteCommand = isWindows ? 'cmd' : 'node_modules/.bin/vite';
+const viteArgs = isWindows ? ['/c', 'node_modules\\.bin\\vite.cmd', 'build'] : ['build'];
 
-const buildResult = spawnSync(viteCommand, ['vite', 'build'], {
+const buildResult = spawnSync(viteCommand, viteArgs, {
   stdio: 'inherit',
 });
+
+if (buildResult.error) {
+  console.error(buildResult.error.message);
+}
 
 if (buildResult.status !== 0) {
   process.exit(buildResult.status ?? 1);
